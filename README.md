@@ -4,7 +4,7 @@ Bibliothèque personnelle de partitions de guitare : importer des PDF et des ima
 
 Version 1.0 — application web locale : aucun compte, aucun serveur, aucun service cloud. Les fichiers restent dans le navigateur de l’appareil (IndexedDB).
 
-**Essayer en ligne : [aure58500-pixel.github.io/portee](https://aure58500-pixel.github.io/portee/)** (GitHub Pages). Les partitions importées sur ce site restent dans votre navigateur : elles ne sont envoyées nulle part.
+**Essayer en ligne : [aure58500-pixel.github.io/Biblioth-que-](https://aure58500-pixel.github.io/Biblioth-que-/)** (GitHub Pages). Les partitions importées sur ce site restent dans votre navigateur : elles ne sont envoyées nulle part.
 
 ---
 
@@ -195,10 +195,10 @@ Les collections ne référencent aujourd’hui que des partitions (`collectionId
 
 ### GitHub Pages
 
-Le site public est servi depuis la branche `gh-pages` du dépôt, à l’adresse `https://aure58500-pixel.github.io/portee/`. GitHub Pages impose deux adaptations, activées par la variable `GITHUB_PAGES=true` au moment du build :
+Le site public est servi depuis la branche `gh-pages` du dépôt [aure58500-pixel/Biblioth-que-](https://github.com/aure58500-pixel/Biblioth-que-), à l’adresse `https://aure58500-pixel.github.io/Biblioth-que-/`. GitHub Pages impose deux adaptations, activées par la variable `GITHUB_PAGES=true` au moment du build :
 
-- **Sous-chemin** : le site vit sous `/portee/`. La base Vite devient `/<nom du dépôt>/` (lue dans `GITHUB_REPOSITORY`, fournie par GitHub Actions, `portee` par défaut). Le routeur, les ressources, le worker et les fichiers de PDF.js utilisent tous cette base.
-- **Liens directs** : GitHub Pages ne sait pas renvoyer les adresses inconnues vers `index.html`. Le build publie donc aussi `index.html` sous le nom `404.html` : ouvrir ou recharger `/portee/bibliotheque` démarre l’application normalement. Un fichier `.nojekyll` désactive le traitement Jekyll.
+- **Sous-chemin** : le site vit sous `/Biblioth-que-/`. La base Vite devient `/<nom du dépôt>/` (lue dans `GITHUB_REPOSITORY`, fournie par GitHub Actions, `Biblioth-que-` par défaut). Le routeur, les ressources, le worker et les fichiers de PDF.js utilisent tous cette base.
+- **Liens directs** : GitHub Pages ne sait pas renvoyer les adresses inconnues vers `index.html`. Le build publie donc aussi `index.html` sous le nom `404.html` : ouvrir ou recharger `/Biblioth-que-/bibliotheque` démarre l’application normalement. Un fichier `.nojekyll` désactive le traitement Jekyll.
 
 Construire la version GitHub Pages en local (macOS / Linux) :
 
