@@ -200,6 +200,8 @@ Le site public est servi depuis la branche `gh-pages` du dépôt [aure58500-pixe
 - **Sous-chemin** : le site vit sous `/Biblioth-que-/`. La base Vite devient `/<nom du dépôt>/` (lue dans `GITHUB_REPOSITORY`, fournie par GitHub Actions, `Biblioth-que-` par défaut). Le routeur, les ressources, le worker et les fichiers de PDF.js utilisent tous cette base.
 - **Liens directs** : GitHub Pages ne sait pas renvoyer les adresses inconnues vers `index.html`. Le build publie donc aussi `index.html` sous le nom `404.html` : ouvrir ou recharger `/Biblioth-que-/bibliotheque` démarre l’application normalement. Un fichier `.nojekyll` désactive le traitement Jekyll.
 
+**Déploiement automatique** : le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) vérifie chaque pull request (TypeScript, lint, build) et, à chaque modification de `main`, reconstruit le site puis met à jour la branche `gh-pages`. La nouvelle version est en ligne une à deux minutes plus tard (onglet **Actions** du dépôt pour suivre l’avancement).
+
 Construire la version GitHub Pages en local (macOS / Linux) :
 
 ```bash

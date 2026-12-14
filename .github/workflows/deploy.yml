@@ -1,0 +1,94 @@
+# Vérifie chaque modification et publie le site sur GitHub Pages.
+#
+# - Pull request : vérification TypeScript, lint et build (rien n’est publié).
+# - Push sur main (ou lancement manuel) : mêmes vérifications, puis publication
+#   du build sur la branche gh-pages, servie par GitHub Pages.
+name: Build et déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Vérifications et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Vérification TypeScript
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build GitHub Pages
+        run: npx vite build
+        env:
+          # Base /<dépôt>/, 404.html (liens directs) et .nojekyll : voir vite.config.ts.
+          GITHUB_PAGES: 'true'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Publication sur GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      # Écriture limitée à ce job : il met à jour la branche gh-pages.
+      contents: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    # GitHub Pages publie ensuite gh-pages lui-même (workflow « pages build and deployment »).
+    steps:
+      - name: Récupération de la branche gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: published
+
+      - name: Récupération du build
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      - name: Publication
+        working-directory: published
+        run: |
+          rsync -a --delete --exclude .git ../site/ ./
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Déploiement de ${GITHUB_SHA::7}"
+          git push origin gh-pages
+          echo "Site : https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
